@@ -12,3 +12,9 @@
 - 基本原则：如果要操作少量的数据，用String ；单线程操作大量数据，用StringBuilder ；多线程操作大量数据，用StringBuffer。
 - 不要使用String类的”+”来进行频繁的拼接，因为那样的性能极差的，应该使用StringBuffer或StringBuilder类
 - StringBuilder一般使用在方法内部来完成类似”+”功能，因为是线程不安全的，所以用完以后可以丢弃。StringBuffer主要用在全局变量中
+##### [equals and ==](https://www.cnblogs.com/qianguyihao/p/3929585.html)
+- 基础数据类型，== 比较的是他们的值
+- 引用数据类型，== 比较的是他们在内存中的存放地址（堆内存地址）
+- 对于引用数据类型，除非是同一个new出来的对象，他们的比较后的结果为true，否则比较后结果为false。因为每new一次，都会重新开辟堆内存空间。
+- equals()这个方法的初始默认行为是比较对象的内存地址值，在一些类库当中这个方法被重写了，如String、Integer、Date，一般都是用来比较对象的成员变量值是否相同
+##### 
