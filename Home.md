@@ -87,6 +87,57 @@
 - 自动装箱就是Java自动将原始类型值转换成对应的对象，比如将int的变量转换成Integer对象，这个过程叫做装箱，反之将Integer对象转换成int类型值，这个过程叫做拆箱。
 - 自动装箱时编译器调用valueOf将原始类型值转换成对象，同时自动拆箱时，编译器通过调用类似intValue(),doubleValue()这类的方法将对象转换成原始类型值。
 #### 集合
-- Java集合大致可以分为Set、List、Queue和Map四种体系，其中Set代表无序、不可重复的集合；List代表有序、重复的集合；而Map则代表具有映射关系的集合，Java 5 又增加了Queue体系集合，代表一种队列集合实现
+- Java集合大致可以分为Set、List、Queue和Map四种体系，其中Set代表无序、不可重复的集合；List代表有序、重复的集合；而Map则代表具有映射关系的集合，Java 5 又增加了Queue体系集合，代表一种队列集合实现.Java的集合类主要由两个接口派生而出：Collection和Map,Collection和Map是Java集合框架的根接口。
+![Collection](https://upload-images.jianshu.io/upload_images/3985563-e7febf364d8d8235.png?imageMogr2/auto-orient/strip|imageView2/2/format/webp)
+![map集合](https://upload-images.jianshu.io/upload_images/3985563-06052107849a7603.png?imageMogr2/auto-orient/strip|imageView2/2/w/835/format/webp)
+##### 使用Iterator遍历集合元素
+- Iterator接口经常被称作迭代器，它是Collection接口的父接口。但Iterator主要用于遍历集合中的元素。Iterator接口中主要定义了2个方法：
+    - hasNext:如果有下一个元素仍可迭代，返回 true
+    - next：返回下一个可迭代元素
+##### set
+- Set集合与Collection集合基本相同，没有提供任何额外的方法。实际上Set就是Collection，只是行为略有不同（Set不允许包含重复元素）。Set集合不允许包含相同的元素，如果试图把两个相同的元素加入同一个Set集合中，则添加操作失败，add()方法返回false，且新元素不会被加入。
+- HashSet
+    - 特点 
+      - 不能保证元素的排列顺序，顺序可能与添加顺序不同，顺序也有可能发生变化
+      - HashSet不是同步的，如果多个线程同时访问一个HashSet，则必须通过代码来保证其同步
+      - 集合元素可以是 null
+      - HashSet判断两个元素是否相等的标准也是其一大特点。HashSet集合判断两个元素相等的标准是两个对象通过equals()方法比较相等，并且两个对象的hashCode()方法返回值也相等。
+    - equals()和hashCode()
+      - 重写这两个方法判断两个元素是否相等
+    - HashSet判断两个元素相等的标准：两个对象通过equals()方法比较相等，并且两个对象的hashCode()方法返回值也相等。
+    - LinkedHashSet
+      - LinkedHashSet是HashSet对的子类，也是根据元素的hashCode值来决定元素的存储位置，同时使用链表维护元素的次序，使得元素是以插入的顺序来保存的。当遍历LinkedHashSet集合里的元素时，LinkedHashSet将会按元素的添加顺序来访问集合里的元素。但是由于要维护元素的插入顺序，在性能上略低与HashSet，但在迭代访问Set里的全部元素时有很好的性能。
+- TreeSet（线程不安全）
+    - TreeSet是SortedSet接口的实现类，正如SortedSet名字所暗示的，TreeSet可以确保集合元素处于排序状态。此外，TreeSet还提供了几个额外的方法。
+    ```
+      comparator():返回对此 set 中的元素进行排序的比较器；如果此 set 使用其元素的自然顺序，则返回null。
+      first():返回此 set 中当前第一个（最低）元素。
+      last(): 返回此 set 中当前最后一个（最高）元素。
+      lower(E e):返回此 set 中严格小于给定元素的最大元素；如果不存在这样的元素，则返回 null。
+      higher(E e):返回此 set 中严格大于给定元素的最小元素；如果不存在这样的元素，则返回 null。
+      subSet(E fromElement, E toElement):返回此 set 的部分视图，其元素从 fromElement（包括）到 toElement（不包括）。
+      headSet(E toElement):返回此 set 的部分视图，其元素小于toElement。
+      tailSet(E fromElement):返回此 set 的部分视图，其元素大于等于 fromElement。
+    ```
+    - 排序方式
+      - 自然排序(todo)
+      - 定值排序(todo)
+- EnumSet(todo)
+##### List
+- List集合代表一个元素有序、可重复的集合，集合中每个元素都有其对应的顺序索引。List集合允许使用重复元素，可以通过索引来访问指定位置的集合元素 。List集合默认按元素的添加顺序设置元素的索引，例如第一个添加的元素索引为0，第二个添加的元素索引为1......
+List作为Collection接口的子接口，可以使用Collection接口里的全部方法。而且由于List是有序集合，因此List集合里增加了一些根据索引来操作集合元素的方法。
+- ArrayList
+    - 遍历
+      - 迭代器
+      - for 循环
+      - 随机访问
+    - ArrayList是一个动态扩展的数组，线程不安全
+- LinkedList（线程不安全）
+    - LinkedList类是List接口的实现类——这意味着它是一个List集合，可以根据索引来随机访问集合中的元素。除此之外，LinkedList还实现了Deque接口，可以被当作成双端队列来使用，因此既可以被当成“栈"来使用，也可以当成队列来使用。
+    - LinkedList的实现机制与ArrayList完全不同。ArrayList内部是以数组的形式来保存集合中的元素的，因此随机访问集合元素时有较好的性能；而LinkedList内部以链表的形式来保存集合中的元素，因此随机访问集合元素时性能较差，但在插入、删除元素时性能比较出色。
+- 使用
+    - 对于需要快速插入，删除元素，应该使用LinkedList。
+    - 对于需要快速随机访问元素，应该使用ArrayList。
+    - 对于“单线程环境” 或者 “多线程环境，但List仅仅只会被单个线程操作”，此时应该使用非同步的类(如ArrayList)。对于“多线程环境，且List可能同时被多个线程操作”，此时，应该使用同步的类(如Vector)。
 
 
