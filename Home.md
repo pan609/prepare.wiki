@@ -139,5 +139,27 @@ List作为Collection接口的子接口，可以使用Collection接口里的全�
     - 对于需要快速插入，删除元素，应该使用LinkedList。
     - 对于需要快速随机访问元素，应该使用ArrayList。
     - 对于“单线程环境” 或者 “多线程环境，但List仅仅只会被单个线程操作”，此时应该使用非同步的类(如ArrayList)。对于“多线程环境，且List可能同时被多个线程操作”，此时，应该使用同步的类(如Vector)。
+##### Map
+- HashMap与Hashtable的区别
+    - Hashtable是一个线程安全的Map实现，但HashMap是线程不安全的实现，所以HashMap比Hashtable的性能好一些；但如果有多个线程访问同一个Map对象时，是盗用Hashtable实现类会更好。
+    - Hashtable不允许使用null作为key和value，如果试图把null值放进Hashtable中，将会引发NullPointerException异常；但是HashMap可以使用null作为key或value。
+- HashMap的构造函数
+```
+// 默认构造函数。
+HashMap()
+
+// 指定“容量大小”的构造函数
+HashMap(int capacity)
+
+// 指定“容量大小”和“加载因子”的构造函数
+HashMap(int capacity, float loadFactor)
+
+// 包含“子Map”的构造函数
+HashMap(Map<? extends K, ? extends V> map)
+```
+    - 默认加载因子是 0.75
+
+- TreeMap
+    - 红黑树
 
 
